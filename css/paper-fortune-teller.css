@@ -1,0 +1,202 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Hanken+Grotesk:wght@500&display=swap");
+:root {
+    --bg: #ffecbb;
+    --blue: #0275d4;
+    --red: #db2822;
+    --text: #404040;
+    --scan: #fff6dc;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+}
+body {
+    background: var(--bg);
+    color: var(--text);
+    font: 500 16px "Hanken Grotesk", system-ui, sans-serif;
+}
+main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100%;
+}
+.stage {
+    position: relative;
+    overflow: hidden;
+}
+.stage canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+}
+.stage canvas:active {
+    cursor: grabbing;
+}
+.chart {
+    overflow: hidden auto;
+    scrollbar-width: none;
+}
+.chart::-webkit-scrollbar {
+    display: none;
+}
+.board {
+    position: relative;
+    min-height: 100%;
+    padding: clamp(18px, 3.5vh, 40px) clamp(14px, 3vw, 40px) 48px;
+}
+.wires {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    transition: opacity 0.4s;
+}
+.wire {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    opacity: 0.6;
+    transition: stroke-dashoffset 0.45s, opacity 0.3s, stroke-width 0.2s;
+}
+.wire.in {
+    stroke-dashoffset: 0;
+}
+.wire.on {
+    stroke-width: 2.5;
+    opacity: 1;
+}
+.wire.off {
+    opacity: 0.2;
+}
+.tree {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(20px, 3.6vh, 36px);
+    transition: opacity 0.4s;
+}
+.tree.out,
+.wires.out {
+    opacity: 0;
+}
+.row {
+    display: flex;
+    justify-content: center;
+    gap: clamp(8px, 1.2vw, 14px);
+    width: 100%;
+}
+.node,
+.chip,
+.pip {
+    border: 1.5px solid var(--blue);
+    border-radius: 50px;
+    color: var(--blue);
+    text-transform: uppercase;
+}
+.node,
+.chip {
+    background: var(--bg);
+    opacity: 0;
+    translate: 0 10px;
+    transition: opacity 0.3s, translate 0.3s, background-color 0.15s,
+        color 0.15s;
+}
+.node.in,
+.chip.in {
+    opacity: 1;
+    translate: 0 0;
+}
+.node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35em;
+    max-width: 92%;
+    padding: 0.6em 1.4em;
+    font-size: clamp(14px, 1.3vw, 17px);
+    text-align: center;
+}
+.node.bare {
+    padding: 0.5em 0.8em;
+}
+.node.start,
+.chip.pick {
+    background: var(--blue);
+    color: var(--bg);
+}
+.node.fortune {
+    padding: 0.8em 1.8em;
+    border-color: var(--red);
+    background: var(--red);
+    color: var(--bg);
+    font-size: clamp(21px, 1.95vw, 25px);
+    line-height: 1.1;
+    text-transform: none;
+}
+.chip {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    padding: 0.4em 0.95em;
+    font-size: clamp(12px, 1.1vw, 15px);
+}
+.chip i {
+    width: 0.7em;
+    height: 0.7em;
+    border-radius: 50%;
+}
+.chip.scan {
+    background: var(--scan);
+}
+.chip.off {
+    opacity: 0.3;
+}
+.pips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+}
+.pip {
+    display: grid;
+    place-items: center;
+    min-width: 1.7em;
+    height: 1.7em;
+    padding: 0 0.3em;
+    font-size: 0.78em;
+    transition: background-color 0.12s, color 0.12s, border-color 0.12s;
+}
+.pip.on {
+    border-color: var(--red);
+    background: var(--red);
+    color: var(--bg);
+}
+@media (max-width: 760px) {
+    main {
+        grid-template-columns: 1fr;
+        grid-template-rows: 46vh 1fr;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .wires,
+    .wire,
+    .tree,
+    .node,
+    .chip,
+    .pip {
+        transition: none;
+    }
+}
